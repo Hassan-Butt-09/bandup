@@ -1,0 +1,171 @@
+/* Listening sets — original scripts, read aloud with the browser's text-to-speech */
+(function () {
+  const App = window.App;
+  const H = (v, t) => ({ v, t });
+  App.data.listening = [
+    {
+      id: 'l1', section: 1, title: 'Section 1 — Joining a sports club (form completion)',
+      speakers: { R: { name: 'Receptionist', voice: 0, pitch: 1.2 }, C: { name: 'Daniel', voice: 1, pitch: 0.85 } },
+      intro: 'You will hear a man phoning a sports club to ask about membership. First, you have some time to look at questions 1 to 10.',
+      script: [
+        ['R', 'Good morning, Lakeside Sports Club, Emma speaking. How can I help?'],
+        ['C', 'Oh, hi. I’m thinking of joining the club, and I wondered if you could give me some information about membership.'],
+        ['R', 'Of course. I can take a few details now and then send you our information pack. Could I have your name, please?'],
+        ['C', 'Yes, it’s Daniel Harker.'],
+        ['R', 'And how do you spell your surname?'],
+        ['C', 'H. A. R. K. E. R.'],
+        ['R', 'Thank you. And what’s your address?'],
+        ['C', 'It’s 42 Station Road. That’s in Ashford.'],
+        ['R', '42 Station Road. And the postcode?'],
+        ['C', 'T. N. 2. 4. ... 8. Q. T.'],
+        ['R', 'Lovely. And what’s the best number to contact you on?'],
+        ['C', 'My mobile is probably best. It’s 0 7 9 6 2, 4 1 8, 5 5 3.'],
+        ['R', 'Thanks. Now, which activities are you most interested in?'],
+        ['C', 'Well, I was thinking about tennis, because I used to play at school, but I’ve had a knee injury recently, so I think I’ll go for badminton instead. That’s my main reason for joining.'],
+        ['R', 'Badminton, great. We have courts available most evenings. Now, there are two types of membership. There’s the Flexi membership, which is 29 pounds a month, and you can cancel at any time. Or there’s the Annual membership, which works out at 22 pounds a month, but you pay for the whole year in advance.'],
+        ['C', 'Hmm, the annual one is cheaper, but I’d rather not pay everything at once. I’ll take the Flexi.'],
+        ['R', 'No problem. And can I ask how you heard about us?'],
+        ['C', 'Actually, I first saw an advert in the local newspaper, but I didn’t do anything about it. It was a colleague of mine who persuaded me in the end. He’s been a member for years.'],
+        ['R', 'That’s good to hear. I’ll put down that a colleague recommended us. Would you like to come in for a tour of the facilities?'],
+        ['C', 'Yes, please. Is Thursday possible? Oh, no, wait, I’m working late on Thursday. What about Friday afternoon?'],
+        ['R', 'Friday at half past three?'],
+        ['C', 'Perfect.'],
+        ['R', 'Great. When you come, please bring a towel, because you can try the pool afterwards, and a photo for your membership card.'],
+        ['C', 'A towel and a photo. Got it. Thanks very much.'],
+      ],
+      groups: [
+        {
+          type: 'completion', instructions: 'Questions 1–10: Complete the form. Write ONE WORD AND/OR A NUMBER for each answer.',
+          questions: [
+            { q: 'Surname: ______', a: ['harker'], exp: 'Spelled H-A-R-K-E-R.' },
+            { q: 'Address: 42 ______ Road, Ashford', a: ['station'], exp: '“42 Station Road”.' },
+            { q: 'Postcode: ______', a: ['tn24 8qt', 'tn248qt'], exp: 'T-N-2-4, 8-Q-T. Postcodes and numbers are very common in Section 1.' },
+            { q: 'Mobile number: ______', a: ['07962418553'], exp: '0 7 9 6 2, 4 1 8, 5 5 3.' },
+            { q: 'Main sport: ______', a: ['badminton'], exp: 'Distractor: he mentions tennis first, then changes because of his knee injury.' },
+            { q: 'Membership type: ______', a: ['flexi', 'flexi membership'], exp: 'He rejects Annual because he doesn’t want to pay all at once.' },
+            { q: 'Monthly cost: £ ______', a: ['29'], exp: 'Flexi is £29; £22 is the Annual price (distractor).' },
+            { q: 'Heard about the club from a ______', a: ['colleague'], exp: 'He saw a newspaper advert first, but the colleague persuaded him – and that is what the receptionist writes down.' },
+            { q: 'Tour: ______ at 3.30 p.m.', a: ['friday'], exp: 'Thursday is rejected.' },
+            { q: 'Bring: a towel and a ______', a: ['photo', 'photograph'], exp: '“a photo for your membership card”.' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'l2', section: 2, title: 'Section 2 — Volunteer induction at a museum',
+      speakers: { G: { name: 'Sarah (coordinator)', voice: 0, pitch: 1.1 } },
+      intro: 'You will hear a woman talking to new volunteers at a museum. First, you have some time to look at questions 1 to 8.',
+      script: [
+        ['G', 'Good morning, everyone, and welcome to the volunteer induction day here at the Millbrook Heritage Museum. My name’s Sarah, and I coordinate the volunteer programme.'],
+        ['G', 'Let me start with a little history. Many people assume this building was once a school or a railway station, because of the big clock on the front. In fact, it was built in 1846 as a textile factory, and it was only converted into a museum in 1979.'],
+        ['G', 'We currently have around 120 volunteers. Some of them help in our archive, cataloguing old documents, and a few work with visiting school groups. But by far the largest number are in visitor services: welcoming people, answering questions and helping in the galleries.'],
+        ['G', 'Now, what do we ask of you? Shifts last four hours, and we ask every volunteer to commit to at least one shift every two weeks. Of course, many of you will want to come more often, which is wonderful.'],
+        ['G', 'In return, there are some benefits. Tea and coffee are free in the staff room. Unfortunately we can’t offer free lunches, but you will get a 15 per cent discount in the museum shop, and that includes books.'],
+        ['G', 'A quick word about parking. The car park at the front of the building is for visitors only, so please don’t use it. Instead, volunteers should park behind the library on Mill Lane. It’s only a two-minute walk.'],
+        ['G', 'Training. Everyone who joins us must attend a safety session in their first month. Some of you will also be invited to a session on handling historic objects, but that’s only for people working in the archive. First aid training is optional.'],
+        ['G', 'We’ll give you a green T-shirt and a name badge, and we ask you to wear dark trousers or a skirt with them.'],
+        ['G', 'Finally, if you can’t come to a shift, please let us know by sending a text message to the volunteer phone. Please don’t email, because emails aren’t checked at weekends, and don’t call reception either – they’re far too busy. Right, any questions so far?'],
+      ],
+      groups: [
+        {
+          type: 'mcq', instructions: 'Questions 1–3: Choose the correct letter, A, B or C.',
+          questions: [
+            { q: 'The museum building was originally', options: [H('A', 'a school.'), H('B', 'a textile factory.'), H('C', 'a railway station.')], a: 'B', exp: 'People assume school or station (distractors); “In fact, it was built… as a textile factory.”' },
+            { q: 'Most volunteers work', options: [H('A', 'in the archive.'), H('B', 'with school groups.'), H('C', 'in visitor services.')], a: 'C', exp: '“by far the largest number are in visitor services”.' },
+            { q: 'All new volunteers must attend training on', options: [H('A', 'handling objects.'), H('B', 'first aid.'), H('C', 'safety.')], a: 'C', exp: 'Handling objects is only for archive staff; first aid is optional.' },
+          ],
+        },
+        {
+          type: 'completion', instructions: 'Questions 4–7: Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.',
+          questions: [
+            { q: 'Minimum commitment: one shift every ______ weeks', a: ['two', '2'], exp: '“at least one shift every two weeks”.' },
+            { q: 'Shop discount: ______ %', a: ['15', 'fifteen'], exp: '“a 15 per cent discount”.' },
+            { q: 'Volunteers park behind the ______', a: ['library'], exp: '“behind the library on Mill Lane”.' },
+            { q: 'Volunteers are given a green ______ and a name badge', a: ['t-shirt', 'tshirt', 't shirt'], exp: '“a green T-shirt and a name badge”.' },
+          ],
+        },
+        {
+          type: 'mcq', instructions: 'Question 8: Choose the correct letter, A, B or C.',
+          questions: [
+            { q: 'To cancel a shift, volunteers should', options: [H('A', 'email the coordinator.'), H('B', 'send a text message.'), H('C', 'phone reception.')], a: 'B', exp: 'Email and reception are both ruled out.' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'l3', section: 3, title: 'Section 3 — Students discuss a research project',
+      speakers: { T: { name: 'Tutor', voice: 1, pitch: 0.8 }, M: { name: 'Maya', voice: 0, pitch: 1.25 }, B: { name: 'Ben', voice: 2, pitch: 1.0 } },
+      intro: 'You will hear two students, Maya and Ben, talking to their tutor about a project on food waste. First, you have some time to look at questions 1 to 8.',
+      script: [
+        ['T', 'Come in, Maya, Ben. So, how is the food waste project going?'],
+        ['M', 'Quite well, I think. As you know, we chose the university canteen. I work there part-time, and I was honestly shocked at how much food gets thrown away every day, so that’s really where the idea came from.'],
+        ['T', 'Good, personal experience is a strong starting point. Now, you mentioned a survey last week.'],
+        ['B', 'Yes. That was a bit disappointing. We thought the questions were fine, and we chose lunchtime, which is the busiest time. But people just didn’t return the forms. We only got 23 back out of two hundred.'],
+        ['T', 'That happens. Instead of relying on the survey, I’d suggest you measure the waste directly. Ask if you can weigh what’s left on the plates for a week. Counting plates won’t tell you much, and the manager’s figures may not be reliable.'],
+        ['M', 'We actually started weighing it on Monday. Before we began, I was sure bread would be the biggest problem, but it’s actually vegetables, followed by rice.'],
+        ['T', 'Interesting. Now, I’ve read your draft report, so let me go through it section by section. Your introduction is clear, but you make a lot of claims without saying where they come from. You need more references there.'],
+        ['B', 'OK. What about the methods section?'],
+        ['T', 'It’s mostly fine, but it’s missing a key detail: you don’t say when the data was collected. Someone reading it needs to know that.'],
+        ['M', 'Right. And the results?'],
+        ['T', 'The results section is the best part. It’s very well organised, and the charts are easy to follow. Some students add photographs of the waste, which you could do, but it isn’t essential.'],
+        ['B', 'And the recommendations?'],
+        ['T', 'Good ideas, but at the moment that section is far too long. It’s almost a third of the report. Cut it down to the three strongest points.'],
+        ['M', 'That’s really helpful. Thank you.'],
+      ],
+      groups: [
+        {
+          type: 'mcq', instructions: 'Questions 1–4: Choose the correct letter, A, B or C.',
+          questions: [
+            { q: 'Why did the students choose the canteen as their topic?', options: [H('A', 'Their tutor suggested it.'), H('B', 'One of them had seen the waste at work.'), H('C', 'They read an article about it.')], a: 'B', exp: 'Maya works there part-time and was shocked.' },
+            { q: 'What was the problem with their survey?', options: [H('A', 'Too few people returned it.'), H('B', 'The questions were unclear.'), H('C', 'It was done at the wrong time of day.')], a: 'A', exp: 'They chose the busiest time and thought the questions were fine; only 23 came back.' },
+            { q: 'The tutor recommends that the students', options: [H('A', 'weigh the food left on plates.'), H('B', 'count the number of plates.'), H('C', 'ask the manager for figures.')], a: 'A', exp: '“measure the waste directly… weigh what’s left on the plates”.' },
+            { q: 'Which food is wasted most?', options: [H('A', 'bread'), H('B', 'rice'), H('C', 'vegetables')], a: 'C', exp: 'She expected bread; it is vegetables, then rice.' },
+          ],
+        },
+        {
+          type: 'match', instructions: 'Questions 5–8: What does the tutor say about each section of the report? Choose FOUR answers from the list, A–E.',
+          options: [H('A', 'It is too long.'), H('B', 'It needs more references.'), H('C', 'It is well organised.'), H('D', 'It should include photographs.'), H('E', 'It is missing an important detail.')],
+          questions: [
+            { q: 'Introduction', a: 'B', exp: '“You need more references there.”' },
+            { q: 'Methods', a: 'E', exp: '“missing a key detail: you don’t say when the data was collected”.' },
+            { q: 'Results', a: 'C', exp: '“very well organised”. Photographs are optional (D is a distractor).' },
+            { q: 'Recommendations', a: 'A', exp: '“far too long”.' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'l4', section: 4, title: 'Section 4 — Lecture: the history of the bicycle',
+      speakers: { P: { name: 'Lecturer', voice: 1, pitch: 0.9 } },
+      intro: 'You will hear part of a lecture about the history of the bicycle. First, you have some time to look at questions 1 to 10.',
+      script: [
+        ['P', 'Good afternoon. Today I want to look at how the bicycle developed, and at the surprising effect it had on society.'],
+        ['P', 'The first machine that we would recognise as a bicycle was invented in Germany in 1817 by Karl Drais. It had two wheels and a seat, but it had no pedals. Riders simply pushed themselves along the ground with their feet.'],
+        ['P', 'It was known as the running machine, and for a short time it became fashionable among wealthy young men. However, several cities soon banned it, because riders preferred to use the pavements, where the surface was smoother, and pedestrians were frequently knocked over.'],
+        ['P', 'In the 1860s, pedals were attached directly to the front wheel. These machines earned the nickname boneshaker, and you can imagine why. They had iron tyres, and most town streets at that time were made of cobblestones, so the ride was extremely uncomfortable.'],
+        ['P', 'In the 1870s came the penny-farthing, with its enormous front wheel. Because each turn of the pedals moved the rider much further, the large wheel greatly increased speed. But it was dangerous. If the front wheel hit a stone, the rider was often thrown over the handlebars, and serious injuries were common.'],
+        ['P', 'The real breakthrough came in 1885 with the so-called safety bicycle, designed by John Kemp Starley. It had two wheels of equal size, and a chain that drove the rear wheel. This is essentially the design we still use today.'],
+        ['P', 'Three years later, John Dunlop developed air-filled rubber tyres, which finally made cycling comfortable, and sales grew rapidly.'],
+        ['P', 'The social impact was enormous, particularly for women. The bicycle gave women a new degree of independence, since they could travel without relying on a man or a horse-drawn carriage. It even changed women’s clothing, as long, heavy skirts were replaced by lighter, more practical designs.'],
+        ['P', 'Today, the bicycle is enjoying a revival, and many cities are investing heavily in separate cycle lanes to make riding safer. In the second part of the lecture, we will look at...'],
+      ],
+      groups: [
+        {
+          type: 'completion', instructions: 'Questions 1–10: Complete the notes. Write ONE WORD ONLY for each answer.',
+          questions: [
+            { q: '1817 running machine: two wheels but no ______', a: ['pedals'], exp: '“it had no pedals”.' },
+            { q: 'Banned in some cities because riders used the ______', a: ['pavements', 'pavement', 'sidewalks', 'sidewalk'], exp: '“riders preferred to use the pavements”.' },
+            { q: '1860s “boneshaker”: iron tyres + streets made of ______', a: ['cobblestones', 'cobbles', 'cobblestone'], exp: '“streets… were made of cobblestones”.' },
+            { q: 'Penny-farthing: large front wheel increased ______', a: ['speed'], exp: '“greatly increased speed”.' },
+            { q: 'Danger: riders were thrown over the ______', a: ['handlebars', 'handlebar'], exp: '“thrown over the handlebars”.' },
+            { q: '1885 safety bicycle: equal wheels and a ______ driving the rear wheel', a: ['chain'], exp: '“a chain that drove the rear wheel”.' },
+            { q: '1888: Dunlop’s air-filled ______', a: ['tyres', 'tires', 'tyre', 'tire'], exp: '“air-filled rubber tyres”.' },
+            { q: 'For women, the bicycle brought greater ______', a: ['independence'], exp: '“a new degree of independence”.' },
+            { q: 'It also changed women’s ______', a: ['clothing', 'clothes'], exp: '“It even changed women’s clothing”.' },
+            { q: 'Modern cities are building separate cycle ______', a: ['lanes', 'lane'], exp: '“separate cycle lanes”.' },
+          ],
+        },
+      ],
+    },
+  ];
+})();

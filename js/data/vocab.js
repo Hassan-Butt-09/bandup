@@ -1,0 +1,105 @@
+/* Topic vocabulary, collocations, paraphrase bank and word lists used by the analysers */
+(function () {
+  const App = window.App;
+  // [word, part of speech, meaning, example, topic]
+  const W = [
+    ['curriculum', 'n', 'the subjects taught in a school or course', 'Coding has been added to the primary school curriculum.', 'Education'],
+    ['tuition', 'n', 'teaching, or the fee paid for it', 'Tuition fees have tripled in a decade.', 'Education'],
+    ['rote learning', 'n', 'learning by repetition rather than understanding', 'Rote learning may help students pass exams but not think critically.', 'Education'],
+    ['vocational', 'adj', 'related to skills for a particular job', 'Vocational courses prepare students directly for employment.', 'Education'],
+    ['literacy', 'n', 'the ability to read and write', 'Adult literacy rates have risen sharply.', 'Education'],
+    ['compulsory', 'adj', 'required by law or a rule', 'Education is compulsory until the age of sixteen.', 'Education'],
+    ['academic achievement', 'n', 'success in studies', 'Parental involvement is linked to academic achievement.', 'Education'],
+    ['emissions', 'n', 'gases released into the air', 'Transport accounts for a quarter of carbon emissions.', 'Environment'],
+    ['renewable', 'adj', 'naturally replaced; not running out', 'Renewable energy now supplies a third of the grid.', 'Environment'],
+    ['biodiversity', 'n', 'the variety of plant and animal life', 'Deforestation is the main threat to biodiversity.', 'Environment'],
+    ['sustainable', 'adj', 'able to continue without harming the environment', 'Sustainable farming protects soil for future generations.', 'Environment'],
+    ['deplete', 'v', 'to reduce the amount of something', 'Overfishing has depleted fish stocks.', 'Environment'],
+    ['mitigate', 'v', 'to make something less harmful', 'Planting trees can mitigate the effects of flooding.', 'Environment'],
+    ['habitat', 'n', 'the natural home of an animal or plant', 'Urban expansion destroys natural habitats.', 'Environment'],
+    ['automation', 'n', 'the use of machines to do work done by people', 'Automation may replace many routine jobs.', 'Technology'],
+    ['innovation', 'n', 'a new idea, method or product', 'Innovation drives economic growth.', 'Technology'],
+    ['obsolete', 'adj', 'no longer used because something newer exists', 'Fax machines are now almost obsolete.', 'Technology'],
+    ['privacy', 'n', 'the right to keep personal matters private', 'Social media raises serious privacy concerns.', 'Technology'],
+    ['breakthrough', 'n', 'an important discovery', 'The vaccine was a major scientific breakthrough.', 'Technology'],
+    ['reliance', 'n', 'dependence on something', 'Our reliance on smartphones is growing.', 'Technology'],
+    ['sedentary', 'adj', 'involving a lot of sitting and little exercise', 'A sedentary lifestyle increases the risk of heart disease.', 'Health'],
+    ['obesity', 'n', 'the condition of being very overweight', 'Childhood obesity has doubled since 1990.', 'Health'],
+    ['life expectancy', 'n', 'how long people are expected to live', 'Life expectancy has risen to over 80.', 'Health'],
+    ['preventive', 'adj', 'intended to stop something happening', 'Preventive medicine is cheaper than treatment.', 'Health'],
+    ['well-being', 'n', 'a state of being healthy and happy', 'Green spaces improve mental well-being.', 'Health'],
+    ['epidemic', 'n', 'a disease that spreads quickly among many people', 'The country faces an epidemic of diabetes.', 'Health'],
+    ['unemployment', 'n', 'the state of not having a job', 'Youth unemployment remains high.', 'Work & economy'],
+    ['productivity', 'n', 'the rate at which work is produced', 'Flexible hours can boost productivity.', 'Work & economy'],
+    ['incentive', 'n', 'something that encourages action', 'Tax incentives encourage companies to invest.', 'Work & economy'],
+    ['work-life balance', 'n', 'the balance between job and personal life', 'Remote work can improve work-life balance.', 'Work & economy'],
+    ['income inequality', 'n', 'unequal distribution of earnings', 'Income inequality has widened in many countries.', 'Work & economy'],
+    ['affordable', 'adj', 'cheap enough for people to buy', 'There is a shortage of affordable housing.', 'Work & economy'],
+    ['globalisation', 'n', 'the process of the world becoming more connected', 'Globalisation has created both winners and losers.', 'Society & culture'],
+    ['heritage', 'n', 'traditions and buildings from the past', 'The city works hard to protect its cultural heritage.', 'Society & culture'],
+    ['ageing population', 'n', 'a population with a rising average age', 'An ageing population puts pressure on pensions.', 'Society & culture'],
+    ['diversity', 'n', 'a range of different people or things', 'Cultural diversity enriches city life.', 'Society & culture'],
+    ['norm', 'n', 'what is usual or expected', 'Working from home has become the norm.', 'Society & culture'],
+    ['assimilate', 'v', 'to become part of a group or culture', 'Immigrants often assimilate within one generation.', 'Society & culture'],
+    ['congestion', 'n', 'too much traffic in one place', 'Congestion costs the economy billions each year.', 'Cities & transport'],
+    ['infrastructure', 'n', 'basic systems such as roads and power', 'Investment in infrastructure creates jobs.', 'Cities & transport'],
+    ['urbanisation', 'n', 'the movement of people into cities', 'Rapid urbanisation has led to housing shortages.', 'Cities & transport'],
+    ['commute', 'v/n', 'to travel regularly to work', 'Many workers commute over an hour each way.', 'Cities & transport'],
+    ['pedestrianise', 'v', 'to close a street to traffic', 'Pedestrianising the centre boosted local shops.', 'Cities & transport'],
+    ['legislation', 'n', 'laws made by a government', 'New legislation bans single-use plastics.', 'Government & law'],
+    ['deterrent', 'n', 'something that discourages an action', 'Heavy fines act as a deterrent.', 'Government & law'],
+    ['enforce', 'v', 'to make people obey a rule', 'The law is difficult to enforce.', 'Government & law'],
+    ['subsidise', 'v', 'to pay part of the cost of something', 'The government subsidises public transport.', 'Government & law'],
+    ['rehabilitation', 'n', 'helping someone return to normal life', 'Prisons should focus on rehabilitation, not just punishment.', 'Government & law'],
+    ['regulate', 'v', 'to control by rules', 'Advertising to children should be strictly regulated.', 'Government & law'],
+    ['consumerism', 'n', 'focus on buying goods', 'Advertising fuels consumerism.', 'Media & advertising'],
+    ['misinformation', 'n', 'false information', 'Misinformation spreads quickly online.', 'Media & advertising'],
+    ['coverage', 'n', 'reporting of news', 'The event received wide media coverage.', 'Media & advertising'],
+    ['persuasive', 'adj', 'able to make people believe or do something', 'Advertisements use persuasive techniques.', 'Media & advertising'],
+    ['censorship', 'n', 'controlling what can be published', 'Online censorship limits free speech.', 'Media & advertising'],
+    ['hypothesis', 'n', 'an idea that can be tested', 'The data supported their hypothesis.', 'Science & research'],
+    ['empirical', 'adj', 'based on observation or experiment', 'There is little empirical evidence for the claim.', 'Science & research'],
+    ['funding', 'n', 'money provided for a purpose', 'Research funding has been cut.', 'Science & research'],
+    ['ethical', 'adj', 'relating to right and wrong', 'Animal testing raises ethical questions.', 'Science & research'],
+    ['surge', 'v/n', 'to increase suddenly and greatly', 'Sales surged to 5 million in 2020.', 'Describing data'],
+    ['plummet', 'v', 'to fall very quickly', 'Profits plummeted during the crisis.', 'Describing data'],
+    ['plateau', 'v/n', 'to stay at the same level after rising', 'The figure plateaued at around 40%.', 'Describing data'],
+    ['fluctuate', 'v', 'to rise and fall irregularly', 'Prices fluctuated throughout the year.', 'Describing data'],
+    ['account for', 'v', 'to form a part of a total', 'Agriculture accounted for 70% of water use.', 'Describing data'],
+    ['respectively', 'adv', 'in the order mentioned', 'The figures were 20% and 35% respectively.', 'Describing data'],
+    ['marginally', 'adv', 'very slightly', 'Sales rose marginally in May.', 'Describing data'],
+    ['proportion', 'n', 'a part of a whole', 'A higher proportion of women attended university.', 'Describing data'],
+    ['detrimental', 'adj', 'harmful', 'Lack of sleep is detrimental to learning.', 'Health'],
+    ['exacerbate', 'v', 'to make a problem worse', 'Car use exacerbates air pollution.', 'Environment'],
+    ['alleviate', 'v', 'to make a problem less severe', 'New housing could alleviate overcrowding.', 'Cities & transport'],
+    ['inevitable', 'adj', 'certain to happen', 'Some job losses are inevitable.', 'Work & economy'],
+    ['contentious', 'adj', 'likely to cause disagreement', 'Immigration is a contentious issue.', 'Society & culture'],
+    ['prioritise', 'v', 'to treat as most important', 'Governments must prioritise education.', 'Government & law'],
+    ['foster', 'v', 'to encourage the development of', 'Team sports foster cooperation.', 'Education'],
+    ['outweigh', 'v', 'to be greater or more important than', 'The benefits outweigh the risks.', 'Society & culture'],
+    ['widespread', 'adj', 'existing in many places or among many people', 'There is widespread support for the policy.', 'Society & culture'],
+    ['profound', 'adj', 'very great or intense', 'The internet has had a profound impact on society.', 'Technology'],
+  ];
+  App.data.vocab = W.map(([w, pos, def, ex, topic], i) => ({ id: 'w' + i, w, pos, def, ex, topic }));
+
+  App.data.collocations = {
+    'Opinion & argument': ['raise awareness of', 'pose a threat to', 'play a vital role in', 'have a profound impact on', 'a growing body of evidence', 'tackle the root causes of', 'strike a balance between'],
+    'Trends (Task 1)': ['rise steadily', 'fall sharply', 'remain stable', 'reach a peak of', 'hit a low of', 'a marked increase in', 'a slight decline in'],
+    'Society': ['bridge the gap between', 'meet the needs of', 'take responsibility for', 'set a good example', 'a high standard of living', 'social cohesion'],
+    'Environment': ['reduce carbon emissions', 'combat climate change', 'protect endangered species', 'renewable energy sources', 'take drastic measures'],
+  };
+  App.data.paraphrase = [
+    ['important', 'crucial, vital, essential, significant'], ['big / large', 'substantial, considerable, significant'], ['problem', 'issue, challenge, concern, drawback'],
+    ['good', 'beneficial, advantageous, favourable, positive'], ['bad', 'harmful, detrimental, adverse, negative'], ['show', 'illustrate, demonstrate, indicate, reveal'],
+    ['increase', 'rise, grow, climb, surge, escalate'], ['decrease', 'fall, drop, decline, plummet, dip'], ['people', 'individuals, citizens, the public, residents'],
+    ['think', 'believe, argue, maintain, contend'], ['a lot of', 'a great deal of (uncountable), numerous / a large number of (countable)'], ['help', 'assist, support, facilitate, contribute to'],
+    ['use', 'utilise, employ, make use of'], ['get', 'obtain, acquire, gain, receive'], ['children', 'young people, the younger generation, minors'],
+  ];
+
+  // Lists used by the writing & speaking analysers
+  App.data.linkers = ['however', 'moreover', 'furthermore', 'in addition', 'additionally', 'therefore', 'consequently', 'as a result', 'thus', 'hence', 'nevertheless', 'nonetheless', 'on the other hand', 'in contrast', 'by contrast', 'whereas', 'while', 'although', 'even though', 'despite', 'in spite of', 'for example', 'for instance', 'such as', 'in particular', 'firstly', 'secondly', 'finally', 'in conclusion', 'to conclude', 'to sum up', 'overall', 'similarly', 'likewise', 'as a consequence', 'due to', 'owing to', 'because of', 'in other words', 'that is to say', 'admittedly', 'indeed', 'in fact', 'meanwhile', 'subsequently', 'not only', 'as well as', 'on the whole', 'in my view', 'in my opinion', 'it is clear that', 'by comparison', 'instead', 'otherwise', 'accordingly', 'as long as', 'provided that', 'unless', 'also', 'unfortunately', 'first of all', 'after that', 'as soon as', 'so that', 'in addition to', 'apart from'];
+  App.data.academicWords = 'analyse analysis approach area assess assume authority available benefit concept consist constitute context contract create data define derive distribute economy environment establish estimate evident export factor finance formula function identify income indicate individual interpret involve issue labour legal legislate major method occur percent period policy principle proceed process require research respond role section sector significant similar source specific structure theory vary achieve acquire administrate affect appropriate aspect assist category chapter commission community complex compute conclude conduct consequent construct consume credit culture design distinct element equate evaluate feature final focus impact injure institute invest item journal maintain normal obtain participate perceive positive potential previous primary purchase range region regulate relevant reside resource restrict secure seek select site strategy survey text tradition transfer alternative circumstance comment compensate component consent considerable constant constrain contribute convene coordinate core corporate correspond criteria deduce demonstrate document dominate emphasis ensure exclude framework fund illustrate immigrate imply initial instance interact justify layer link locate maximise minor negate outcome partner philosophy physical proportion publish react register rely remove scheme sequence shift specify sufficient task technical technique technology valid volume access adequate annual apparent approximate attitude attribute civil code commit communicate concentrate conference contrast cycle debate despite dimension domestic emerge error ethnic goal grant hence hypothesis implement implicate impose integrate internal investigate job label mechanism obvious occupy option output overall parallel parameter phase predict principal prior professional project promote regime resolve retain series statistic status stress subsequent sum summary undertake crucial vital essential substantial detrimental beneficial inevitable widespread profound prevalent consequently furthermore nevertheless'.split(' ');
+  App.data.informal = ['gonna', 'wanna', 'gotta', 'kids', 'stuff', 'things', 'okay', 'ok', 'lots of', 'a lot of', 'a bit', 'pretty', 'really', 'super', 'awesome', 'cool', 'guy', 'guys', 'nowadays people', 'etc', 'and so on', 'big', 'good', 'bad', 'nice', 'get', 'got'];
+  App.data.stopwords = new Set('a an the and or but if of to in on at for from by with about as into than then so such that this these those there their they them he she it its we our you your i me my is are was were be been being have has had do does did not no can could will would should may might must also very more most less much many some any each other all both own same just only too which who whom whose what when where why how one two up out over under again further once here while because until against between through during before after above below off'.split(' '));
+  App.data.fillers = ['um', 'uh', 'er', 'erm', 'ah', 'hmm', 'like', 'you know', 'i mean', 'basically', 'actually', 'sort of', 'kind of', 'well'];
+})();

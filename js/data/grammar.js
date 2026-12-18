@@ -1,0 +1,41 @@
+/* Grammar drills targeting the errors that most often hold IELTS candidates at Band 5.5–6.5 */
+(function () {
+  const App = window.App;
+  const G = (topic, q, options, a, exp) => ({ topic, q, options, a, exp });
+  App.data.grammar = [
+    G('Articles & countability', '___ unemployment is a serious problem in many countries.', ['The', 'An', '— (no article)'], 2, 'Uncountable abstract nouns used in a general sense take no article.'),
+    G('Articles & countability', 'The government should provide more ___ for young people.', ['informations', 'information', 'an information'], 1, '“Information” is uncountable: no plural, no “an”. Same for advice, research, equipment, knowledge.'),
+    G('Articles & countability', '___ number of students studying abroad has increased.', ['A', 'The', 'An'], 1, '“The number of + plural noun” takes a singular verb; “A number of” means “several” and takes a plural verb.'),
+    G('Articles & countability', 'There has been a significant increase in ___ amount of waste produced.', ['the', 'a', 'an'], 0, 'Use “the amount of” for uncountable nouns (waste, money), “the number of” for countable nouns.'),
+    G('Articles & countability', '___ elderly often feel isolated in modern cities.', ['Elderly', 'The', 'An'], 1, '“The + adjective” describes a group of people: the elderly, the poor, the unemployed.'),
+    G('Subject–verb agreement', 'One of the main reasons ___ the high cost of living.', ['are', 'is', 'be'], 1, 'The subject is “one”, so the verb is singular.'),
+    G('Subject–verb agreement', 'The number of cars on the roads ___ risen dramatically.', ['have', 'has', 'are'], 1, '“The number” is singular.'),
+    G('Subject–verb agreement', 'Everyone ___ the right to a good education.', ['have', 'has', 'having'], 1, 'Everyone/everybody/each take singular verbs.'),
+    G('Subject–verb agreement', 'Neither the students nor the teacher ___ happy with the new timetable.', ['was', 'were', 'are being'], 0, 'With neither…nor, the verb agrees with the nearer subject (the teacher).'),
+    G('Tenses for data & trends', 'Between 2000 and 2010, the figure ___ from 20% to 45%.', ['has risen', 'rose', 'rises'], 1, 'A finished past period → past simple.'),
+    G('Tenses for data & trends', 'Since 2015, the number of electric cars ___ steadily.', ['grew', 'has grown', 'grows'], 1, '“Since” + a period continuing to now → present perfect.'),
+    G('Tenses for data & trends', 'By 2030, the population ___ to 10 million.', ['will have grown', 'has grown', 'grew'], 0, 'Future perfect for projections completed by a future date.'),
+    G('Tenses for data & trends', 'The chart shows that in 2020 sales ___ their highest point.', ['reach', 'reached', 'have reached'], 1, 'Past time (2020) → past simple; “shows” stays present because the chart shows it now.'),
+    G('Complex sentences & relative clauses', 'Students ___ study abroad often become more independent.', ['which', 'who', 'whose'], 1, '“Who” for people, “which” for things.'),
+    G('Complex sentences & relative clauses', 'The policy, ___ was introduced in 2019, has reduced pollution.', ['that', 'which', 'what'], 1, 'Non-defining clauses (between commas) never use “that”.'),
+    G('Complex sentences & relative clauses', '___ public transport is cheaper, many people still prefer to drive.', ['Despite', 'Although', 'However'], 1, '“Although” + clause. “Despite” + noun/-ing. “However” starts a new sentence.'),
+    G('Complex sentences & relative clauses', '___ the high cost, many families send their children to private schools.', ['Although', 'Despite', 'Even'], 1, '“Despite + noun phrase”.'),
+    G('Conditionals', 'If governments ___ more in renewable energy, emissions would fall.', ['invest', 'invested', 'will invest'], 1, 'Second conditional: if + past simple, would + verb.'),
+    G('Conditionals', 'If I had known about the course earlier, I ___ it.', ['would take', 'would have taken', 'will take'], 1, 'Third conditional: if + past perfect, would have + past participle.'),
+    G('Conditionals', 'Unless the government acts quickly, the problem ___ worse.', ['will get', 'would get', 'gets'], 0, '“Unless” = if not; first conditional for real future possibilities.'),
+    G('Comparatives & superlatives', 'Living in a city is ___ than living in the countryside.', ['more expensive', 'expensiver', 'most expensive'], 0, 'Long adjectives use more + adjective + than.'),
+    G('Comparatives & superlatives', 'Country A had ___ proportion of internet users of the three.', ['the higher', 'the highest', 'higher'], 1, 'Comparing three or more → superlative.'),
+    G('Comparatives & superlatives', 'The figure for 2020 was twice ___ high as in 2000.', ['as', 'than', 'more'], 0, 'Multiples: twice as high as / three times as many as.'),
+    G('Prepositions & collocations', 'There was a sharp increase ___ the number of tourists.', ['of', 'in', 'on'], 1, '“An increase in” something; “an increase of” + amount (an increase of 10%).'),
+    G('Prepositions & collocations', 'Many young people are addicted ___ their phones.', ['with', 'to', 'on'], 1, 'Addicted to, dependent on, responsible for, interested in.'),
+    G('Prepositions & collocations', 'Governments should ___ action to reduce pollution.', ['make', 'do', 'take'], 2, 'Collocation: take action / take measures / take steps.'),
+    G('Prepositions & collocations', 'This policy will have a positive ___ on the economy.', ['affect', 'effect', 'effort'], 1, '“Effect” is the noun; “affect” is the verb.'),
+    G('Punctuation & run-on sentences', 'Which sentence is punctuated correctly?', ['Cars are convenient, however they pollute the air.', 'Cars are convenient; however, they pollute the air.', 'Cars are convenient however, they pollute the air.'], 1, '“However” joining two clauses needs a semicolon (or full stop) before and a comma after.'),
+    G('Punctuation & run-on sentences', 'Which is a complete, correct sentence?', ['Because many people cannot afford houses.', 'Many people cannot afford houses because prices have risen.', 'Many people cannot afford houses, prices have risen.'], 1, 'A “because” clause alone is a fragment; joining two clauses with only a comma is a comma splice.'),
+    G('Passive voice', 'The data ___ by researchers in 2021.', ['collected', 'was collected', 'has collect'], 1, 'Passive: be + past participle. Useful for processes and formal writing.'),
+    G('Passive voice', 'In the first stage, the raw materials ___ to the factory.', ['are transported', 'transport', 'are transporting'], 0, 'Process diagrams are usually described in the present passive.'),
+    G('Linking & cohesion', 'Fast food is cheap. ___, it is often unhealthy.', ['Moreover', 'However', 'Therefore'], 1, 'Contrast → however. Moreover adds; therefore gives a result.'),
+    G('Linking & cohesion', 'Many people work longer hours. ___, they have less time for exercise.', ['As a result', 'In contrast', 'For example'], 0, 'Cause → effect: as a result / consequently.'),
+    G('Linking & cohesion', 'Some cities have banned cars from the centre. ___ this policy has reduced pollution, it has hurt some businesses.', ['While', 'Because', 'Moreover'], 0, '“While” (= although) introduces a contrast inside one sentence.'),
+  ];
+})();
