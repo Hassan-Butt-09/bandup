@@ -1,5 +1,7 @@
 # BandUp — Personal IELTS Coach
 
+**Use it online:** https://hassan-butt-09.github.io/bandup/ — free, no sign-up. Your progress is saved only in your own browser.
+
 A web app that builds a **personal, adaptive day-by-day IELTS plan** from your test date, daily study time,
 target band and current level, then trains you with realistic timed practice and instant band scoring.
 See [PLAN.md](PLAN.md) for the full product plan and the reasoning behind it.
